@@ -5,6 +5,7 @@ API REST desenvolvida com Java 21, Spring Boot, Spring Data JPA e PostgreSQL. O 
 Alunos:
 - Breno de Souza Guedes
 - Marina Alves dos Santos
+- Vinicius Vieira Romão
 
 ## Pré-requisitos
 
