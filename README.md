@@ -2,6 +2,9 @@
 
 API REST desenvolvida com Java 21, Spring Boot, Spring Data JPA e PostgreSQL. O nicho escolhido para a prática é informática. Além de nome, preço e quantidade, cada produto possui marca e garantia em meses.
 
+Alunos:
+- Breno de Souza Guedes
+
 ## Pré-requisitos
 
 - JDK 21
