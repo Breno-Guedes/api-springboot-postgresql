@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "API Produtos - Aula 21",
+    "description": "Collection completa para testar a API de produtos com Spring Boot, PostgreSQL e os desafios extras.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Operações CRUD",
+      "item": [
+        {
+          "name": "Cadastrar produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teclado Mecânico\",\n  \"preco\": 150.00,\n  \"quantidade\": 10,\n  \"marca\": \"Redragon\",\n  \"garantiaMeses\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        {
+          "name": "Listar produtos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        {
+          "name": "Consultar produto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/{{productId}}"
+          }
+        },
+        {
+          "name": "Atualizar produto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teclado Mecânico RGB\",\n  \"preco\": 220.00,\n  \"quantidade\": 15,\n  \"marca\": \"Redragon\",\n  \"garantiaMeses\": 24\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos/{{productId}}"
+          }
+        },
+        {
+          "name": "Excluir produto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Desafios Extras",
+      "item": [
+        {
+          "name": "Busca por nome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/busca?nome=teclado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "busca"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "teclado"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Estoque baixo (< 5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/estoque-baixo"
+          }
+        },
+        {
+          "name": "Filtro por preço máximo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/preco?max=200",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "preco"
+              ],
+              "query": [
+                {
+                  "key": "max",
+                  "value": "200"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ordenação por preço crescente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/ordenados"
+          }
+        }
+      ]
+    }
+  ]
+}
